@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Ticket Booking</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            margin-top: 40px;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 0;
+            color: #4e73df;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        h2 {
+            margin-top: 20px;
+            color: #1cc88a;
+            font-size: 20px;
+        }
+
+        .booking-form {
+            margin-top: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #d1d1d1;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #4e73df;
+            outline: none;
+            box-shadow: 0 0 6px rgba(78, 115, 223, 0.4);
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            background: #4e73df;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #2e59d9;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎫 Secure Ticket Booking</h1>
+        <p class="subtitle">Fast • Secure • Reliable</p>
+
+        <form action="/cgi-bin/bookticket.exe" method="GET" class="booking-form">
+
+            <h2>🧍 Passenger Details</h2>
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <h2>🚌 Travel Details</h2>
+            <div class="row">
+                <div class="input-group">
+                    <label>From</label>
+                    <input type="text" name="from" placeholder="Starting point" required>
+                </div>
+
+                <div class="input-group">
+                    <label>To</label>
+                    <input type="text" name="to" placeholder="Destination" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Seat Number</label>
+                <input type="number" name="seat" min="1" max="40" placeholder="1 - 40" required>
+            </div>
+
+            <h2>💳 Payment Details</h2>
+            <div class="input-group">
+                <label>Card Number</label>
+                <input type="number" name="card" placeholder="16-digit card number" required>
+            </div>
+
+            <div class="input-group">
+                <label>Amount</label>
+                <input type="number" name="amount" placeholder="Payment amount" required>
+            </div>
+
+            <button type="submit" class="btn">Pay & Book Ticket</button>
+        </form>
+    </div>
+</body>
+</html>
+
